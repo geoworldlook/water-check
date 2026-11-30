@@ -11,6 +11,7 @@ import csv
 import datetime as dt
 import io
 import re
+import sys
 import zipfile
 from typing import Dict, List
 
@@ -79,8 +80,8 @@ def current(station_id: str) -> pd.Series:
             if str(x.get("id_stacji")) == str(station_id) and x.get("stan_wody") and x.get("stan_wody_data_pomiaru"):
                 day = pd.Timestamp(x["stan_wody_data_pomiaru"]).normalize()
                 return pd.Series([float(x["stan_wody"])], index=[day])
-    except Exception:
-        pass
+    except (requests.RequestException, ValueError) as e:   # brak bieżącego stanu nie zatrzymuje przebiegu
+        print(f"IMGW: bieżący stan stacji {station_id} niedostępny ({e})", file=sys.stderr)
     return pd.Series(dtype=float)
 
 
