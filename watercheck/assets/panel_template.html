@@ -35,7 +35,7 @@ th{color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--pan
 tbody tr{cursor:pointer}tbody tr:hover{background:var(--brand-l)}tbody tr.sel{background:var(--brand-l)}
 .scroll{overflow:auto;max-height:520px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-svg{display:block;width:100%;height:auto}
+svg[role="img"]{display:block;width:100%;height:auto}  /* tylko wykresy; nie warstwa znaczników Leaflet */
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:4px 0}
 .sw{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;margin-right:5px}
