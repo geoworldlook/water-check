@@ -1,4 +1,6 @@
-"""Ustawienia Water Check w jednym miejscu. Wartości metody pochodzą z protokołu W1 (zmiana = nowa wersja protokołu)."""
+"""All Water Check settings in one place; method values come from the pre-registered protocol W1.
+
+Ustawienia Water Check w jednym miejscu. Wartości metody pochodzą z protokołu W1 (zmiana = nowa wersja protokołu)."""
 
 from __future__ import annotations
 

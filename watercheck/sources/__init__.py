@@ -1,4 +1,6 @@
-"""Jeden mały moduł na jedno źródło: s1 (sceny radarowe) oraz wodowskazy: imgw, syke, smhi, hubeau.
+"""Data sources: Sentinel-1 scenes and four national gauge networks (IMGW, SYKE, SMHI, Hub'Eau); levels in cm.
+
+Jeden mały moduł na jedno źródło: s1 (sceny radarowe) oraz wodowskazy: imgw, syke, smhi, hubeau.
 
 Każdy moduł wodowskazu ma funkcję daily(station_id, start, end) -> pd.Series (indeks: data, wartość: poziom w cm).
 """

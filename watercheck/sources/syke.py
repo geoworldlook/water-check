@@ -1,4 +1,6 @@
-"""Wodowskazy SYKE (Finlandia): otwarte API hydrologiczne (OData), wielkość „Vedenkorkeus” (poziom wody, cm)."""
+"""SYKE gauges (Finland): open hydrological API (OData), water level in cm.
+
+Wodowskazy SYKE (Finlandia): otwarte API hydrologiczne (OData), wielkość „Vedenkorkeus” (poziom wody, cm)."""
 
 from __future__ import annotations
 

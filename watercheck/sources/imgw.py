@@ -1,4 +1,6 @@
-"""Wodowskazy IMGW-PIB (Polska): archiwum dobowe (pliki zip dla roku hydrologicznego) i bieżący stan z API.
+"""IMGW-PIB gauges (Poland): daily archive by hydrological year plus the current reading from the API.
+
+Wodowskazy IMGW-PIB (Polska): archiwum dobowe (pliki zip dla roku hydrologicznego) i bieżący stan z API.
 
 Rok hydrologiczny zaczyna się 1 listopada: listopad i grudzień roku hydrologicznego R należą do roku kalendarzowego R-1.
 Archiwum bieżącego roku pojawia się z opóźnieniem; do tego czasu dopisujemy codzienny stan z API.

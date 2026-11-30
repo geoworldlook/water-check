@@ -1,4 +1,5 @@
-"""
+"""Command line: run, backfill, render, publish, self-test, settings.
+
 Polecenia Water Check:
 
     python -m watercheck run        [--root DIR] [--date RRRR-MM-DD] [--only ID ...]   przebieg: poziomy, nowe sceny, panel

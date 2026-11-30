@@ -1,4 +1,6 @@
-"""Sceny Sentinel-1 RTC (radar, pasmo VH, skorygowane o teren) z Microsoft Planetary Computer.
+"""Sentinel-1 RTC scenes (VH) from Microsoft Planetary Computer: STAC search and windowed COG reads.
+
+Sceny Sentinel-1 RTC (radar, pasmo VH, skorygowane o teren) z Microsoft Planetary Computer.
 
 Katalog STAC wskazuje sceny nad akwenem; z każdej czytamy tylko prostokąt akwenu (pliki COG pozwalają pobrać fragment).
 Odczyt wymaga krótkotrwałego żetonu SAS, który serwis wydaje bez konta. Wartości przeliczamy na decybele.
