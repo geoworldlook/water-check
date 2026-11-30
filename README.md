@@ -3,7 +3,7 @@
 [![selftest](https://github.com/geoworldlook/water-check/actions/workflows/selftest.yml/badge.svg)](https://github.com/geoworldlook/water-check/actions/workflows/selftest.yml)
 [![monitor](https://github.com/geoworldlook/water-check/actions/workflows/monitor.yml/badge.svg)](https://github.com/geoworldlook/water-check/actions/workflows/monitor.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-1.1.0-green)
+![Version](https://img.shields.io/badge/version-1.1.3-green)
 
 Water Check compares the water area seen by the Copernicus Sentinel-1 radar satellites with the water level measured
 by gauges on the ground, for 9 lakes and reservoirs in Poland, Finland, Sweden and France. Radar works through
