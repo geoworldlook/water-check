@@ -124,6 +124,7 @@ All numbers and charts for every water body are in the
 | [`data/`](data/) | pipeline state: gauge levels, one row per radar scene, water zones |
 | [`docs/showcase/`](docs/showcase/) | published result: panel, data, map points, run status |
 | [`docs/`](docs/) | documentation in Polish: status and plan, architecture, how to run, step-by-step guide, protocol and results |
+| [`tests/`](tests/) | pytest entry point for the same self-tests |
 | [`.github/workflows/`](.github/workflows/) | `monitor.yml` (the daily run), `selftest.yml` (linter, offline test, container build) |
 
 ## How to run
@@ -133,7 +134,7 @@ pip install -e .
 ```
 
 ```bash
-python -m watercheck selftest
+python -m watercheck selftest      # or: pip install pytest && pytest -q
 ```
 
 ```bash
