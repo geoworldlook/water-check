@@ -105,12 +105,27 @@ function kpis(){
     '<div class="card kpi"><div class="v">' + i[0] + '</div><div class="l">' + i[1] + '</div></div>').join('');
 }
 
+// Zakres osi odporny na pojedyncze złe sceny: mediana ± 6·MAD·1.4826, przycięty do min–max danych.
+// Sceny spoza zakresu rysujemy jako puste kółka na krawędzi wykresu (z podpisem), nie rozciągają osi.
+function robustRange(v){
+  const a = v.slice().sort((p, q) => p - q), n = a.length, mid = k => a[Math.floor(k)];
+  const med = n % 2 ? mid(n / 2) : (a[n / 2 - 1] + a[n / 2]) / 2;
+  const dev = a.map(x => Math.abs(x - med)).sort((p, q) => p - q);
+  const mad = (n % 2 ? dev[Math.floor(n / 2)] : (dev[n / 2 - 1] + dev[n / 2]) / 2) * 1.4826;
+  if (n < 20 || !mad) return [a[0], a[n - 1]];
+  const lo = Math.max(a[0], med - 6 * mad), hi = Math.min(a[n - 1], med + 6 * mad);
+  return [Math.min.apply(null, a.filter(x => x >= lo)), Math.max.apply(null, a.filter(x => x <= hi))];
+}
+const outlierMark = (cx, cy, col, tip) => '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="3.2" fill="#fff" stroke="' + col +
+  '" stroke-width="1.4"><title>' + esc(tip) + '</title></circle>';
+
 function tsChart(w){
   const Wd = 640, H = 230, L = 46, Rr = 46, Tp = 10, B = 24;
   const t0 = new Date('2022-01-01').getTime(), t1 = new Date(D.run_date).getTime();
   const x = d => L + (Wd - L - Rr) * (new Date(d).getTime() - t0) / (t1 - t0);
   const lv = w.level_weekly, s = w.series;
   if (!lv.date.length) return '<p class="muted small">No gauge data.</p>';
+  let out = 0;
   const lmin = Math.min.apply(null, lv.level), lmax = Math.max.apply(null, lv.level), lp = (lmax - lmin) * 0.06 || 1;
   const yl = v => Tp + (H - Tp - B) * (1 - (v - lmin + lp) / (lmax - lmin + 2 * lp));
   let g = '';
@@ -118,29 +133,42 @@ function tsChart(w){
     g += '<line x1="' + xx + '" x2="' + xx + '" y1="' + Tp + '" y2="' + (H - B) + '" stroke="#e6eae2"/><text x="' + (xx + 3) + '" y="' + (H - 7) + '" font-size="11" fill="#5d695f">' + y + '</text>'; }
   [0, 0.5, 1].forEach(k => { const v = lmin + k * (lmax - lmin);
     g += '<text x="' + (L - 6) + '" y="' + (yl(v) + 4) + '" text-anchor="end" font-size="11" fill="#1f2a22">' + Math.round(v) + '</text>'; });
-  let d = ''; lv.date.forEach((dt, i) => { d += (i ? 'L' : 'M') + x(dt).toFixed(1) + ' ' + yl(lv.level[i]).toFixed(1); });
+  // przerwa w danych wodowskazu (ponad 3 tygodnie) = przerwa w linii, bez łączenia prostą
+  let d = ''; lv.date.forEach((dt, i) => {
+    const gap = i && (new Date(dt) - new Date(lv.date[i - 1])) > 21 * 864e5;
+    d += (i && !gap ? 'L' : 'M') + x(dt).toFixed(1) + ' ' + yl(lv.level[i]).toFixed(1); });
   g += '<path d="' + d + '" fill="none" stroke="#1f2a22" stroke-width="1.5"/>';
   if (s.area.length) {
-    const amin = Math.min.apply(null, s.area), amax = Math.max.apply(null, s.area), ap = (amax - amin) * 0.06 || 0.1;
+    const [amin, amax] = robustRange(s.area), ap = (amax - amin) * 0.06 || 0.1;
     const ya = v => Tp + (H - Tp - B) * (1 - (v - amin + ap) / (amax - amin + 2 * ap));
     [0, 0.5, 1].forEach(k => { const v = amin + k * (amax - amin);
       g += '<text x="' + (Wd - Rr + 6) + '" y="' + (ya(v) + 4) + '" font-size="11" fill="#2f75b5">' + v.toFixed(amax > 50 ? 0 : 1) + '</text>'; });
-    s.date.forEach((dt, i) => { g += '<circle cx="' + x(dt).toFixed(1) + '" cy="' + ya(s.area[i]).toFixed(1) + '" r="2" fill="' + PCOL[s.period[i]] + '" fill-opacity="0.75"/>'; });
+    s.date.forEach((dt, i) => { const a = s.area[i];
+      if (a < amin || a > amax) { out++; g += outlierMark(x(dt), ya(a < amin ? amin - ap : amax + ap), PCOL[s.period[i]],
+        dt + ': ' + a.toFixed(1) + ' km², outside the typical range (likely wind on the water or a bad scene)'); return; }
+      g += '<circle cx="' + x(dt).toFixed(1) + '" cy="' + ya(a).toFixed(1) + '" r="2" fill="' + PCOL[s.period[i]] + '" fill-opacity="0.75"/>'; });
   }
   return '<svg viewBox="0 0 ' + Wd + ' ' + H + '" role="img" aria-label="Gauge level and radar water area since 2022">' + g + '</svg>' +
     '<div class="legend"><span><span class="sw" style="background:#1f2a22"></span>gauge level, cm (left axis)</span>' +
     '<span><span class="dot" style="background:#8a8f88"></span>radar area, km² (right axis): calibration 2022–2023</span>' +
     '<span><span class="dot" style="background:#2f75b5"></span>test 2024–2025</span>' +
-    '<span><span class="dot" style="background:#d9822b"></span>live, from 2026</span></div>';
+    '<span><span class="dot" style="background:#d9822b"></span>live, from 2026</span>' +
+    (out ? '<span><span class="dot" style="background:#fff;border:1.4px solid #5d695f"></span>' + out + ' scene' + (out > 1 ? 's' : '') +
+      ' outside the typical range, drawn at the edge (hover for the value)</span>' : '') + '</div>' +
+    '<p class="muted small" style="margin:2px 0 0">Parallel bands of dots come from different satellite tracks: each track sees the shore ' +
+    'at its own angle, so the method calibrates each one separately.</p>';
 }
 
 function scatter(w){
   const s = w.series; if (!s.area.length) return '';
   const Wd = 300, H = 230, L = 46, Rr = 8, Tp = 10, B = 30;
-  const amin = Math.min.apply(null, s.area), amax = Math.max.apply(null, s.area), lmin = Math.min.apply(null, s.level), lmax = Math.max.apply(null, s.level);
+  const [amin, amax] = robustRange(s.area), lmin = Math.min.apply(null, s.level), lmax = Math.max.apply(null, s.level);
   const x = v => L + (Wd - L - Rr) * (v - amin) / ((amax - amin) || 1), y = v => Tp + (H - Tp - B) * (1 - (v - lmin) / ((lmax - lmin) || 1));
   let g = '<rect x="' + L + '" y="' + Tp + '" width="' + (Wd - L - Rr) + '" height="' + (H - Tp - B) + '" fill="none" stroke="#e6eae2"/>';
-  s.area.forEach((a, i) => { g += '<circle cx="' + x(a).toFixed(1) + '" cy="' + y(s.level[i]).toFixed(1) + '" r="2.2" fill="' + PCOL[s.period[i]] + '" fill-opacity="0.7"/>'; });
+  s.area.forEach((a, i) => {
+    if (a < amin || a > amax) { g += outlierMark(a < amin ? L - 3 : Wd - Rr + 3, y(s.level[i]), PCOL[s.period[i]],
+      s.date[i] + ': ' + a.toFixed(1) + ' km², outside the typical range'); return; }
+    g += '<circle cx="' + x(a).toFixed(1) + '" cy="' + y(s.level[i]).toFixed(1) + '" r="2.2" fill="' + PCOL[s.period[i]] + '" fill-opacity="0.7"/>'; });
   g += '<text x="' + (L + (Wd - L - Rr) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="#5d695f">radar water area, km² (' + amin.toFixed(1) + '–' + amax.toFixed(1) + ')</text>';
   g += '<text x="12" y="' + (Tp + (H - Tp - B) / 2) + '" text-anchor="middle" font-size="11" fill="#5d695f" transform="rotate(-90 12 ' + (Tp + (H - Tp - B) / 2) + ')">gauge level, cm</text>';
   return '<svg viewBox="0 0 ' + Wd + ' ' + H + '" role="img" aria-label="Radar water area against gauge level">' + g + '</svg>';
@@ -166,10 +194,10 @@ function detail(){
     '<div class="two" style="margin:10px 0 2px"><div><span class="big">' + f1(la.level_cm) + '</span> <span class="unit">cm gauge level<br>' + (la.level_date || '–') + '</span></div>' +
     '<div><span class="big">' + f1(la.area_km2) + '</span> <span class="unit">km² radar water area<br>' + (la.area_date || '–') + '</span></div></div>' +
     '<h3>How far to trust it here</h3><p style="margin:0 0 6px">' + words + '</p>' +
-    '<table><thead><tr><th>Period</th><th></th><th>Scenes</th><th>Rank corr.</th><th>Level error, cm</th><th>Level range, cm</th><th>Error / range</th><th>Area variation</th></tr></thead><tbody>' +
-    row('Calibration 2022–2023', w.metrics.calibration) + row('<b>Test 2024–2025</b>', t, w.verdict) + row('Live, from 2026', w.metrics.live) +
+    '<div style="overflow-x:auto"><table><thead><tr><th>Period</th><th></th><th>Scenes</th><th>Rank corr.</th><th>Level error, cm</th><th>Level range, cm</th><th>Error / range</th><th>Area variation</th></tr></thead><tbody>' +
+    row('Calibration 2022–2023', w.metrics.calibration) + row('<b>Test 2024–2025</b>', t, w.verdict) + row('Live, from 2026' + (w.metrics.live.n ? '' : ' <span class="muted">(no gauge readings yet on the scene dates)</span>'), w.metrics.live) +
     (w.v2 ? row('Method v2, 2024–2025 (second look)', w.v2.retest, w.v2.verdict_retest) +
-      row('Method v2, 2026 (confirmation)', w.v2.confirm, w.v2.verdict_confirm) : '') + '</tbody></table>' +
+      row('Method v2, 2026 (confirmation)', w.v2.confirm, w.v2.verdict_confirm) : '') + '</tbody></table></div>' +
     '<p class="muted small" style="margin:6px 0 0">Rows 1–3: method v1 (one line per track, fitted on 2022–2023). ' +
     'Method v2: 15-day median of the area, one curve, refitted every year on all earlier years.</p>' +
     '<h3>Gauge level and radar water area</h3>' + tsChart(w) +

@@ -2,6 +2,16 @@
 
 Versions follow semantic versioning (major.minor.patch).
 
+## 1.1.2 - 2026-11-30
+
+- **Panel charts readable:** the area axis used the full min–max, so one bad scene (e.g. 2026-05-30 at Ringsjön,
+  Hjälmaren and Vombsjön, wind on the water) squeezed all other points into a thin band. The axis now uses a robust
+  range (median ± 6·MAD); scenes outside it are drawn as open circles at the edge with their value on hover and are
+  counted in the legend. Display only: the scenes stay in the data and in the metrics (method unchanged).
+- Gaps of more than 3 weeks in the gauge series break the line instead of being bridged by a straight line.
+- A short note explains parallel bands of dots (different satellite tracks); the live row says when there are no
+  gauge readings on the scene dates yet; the period table scrolls sideways instead of overflowing the panel.
+
 ## 1.1.1 - 2026-11-30
 
 - **Panel map fix:** the station markers on the panel map were invisible. The page-wide rule `svg{width:100%}` for
