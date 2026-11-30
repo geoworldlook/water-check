@@ -1,4 +1,6 @@
-"""Wodowskazy SMHI (Szwecja): otwarte dane hydrologiczne, parametr 3 „Vattenstånd” (poziom wody, cm), plik CSV."""
+"""SMHI gauges (Sweden): open hydrological data, water level in cm.
+
+Wodowskazy SMHI (Szwecja): otwarte dane hydrologiczne, parametr 3 „Vattenstånd” (poziom wody, cm), plik CSV."""
 
 from __future__ import annotations
 

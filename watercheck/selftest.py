@@ -1,4 +1,6 @@
-"""Test bez sieci i bez kluczy: syntetyczne jezioro, cały potok (rekonstrukcja i przebieg przyrostowy),
+"""Offline self-test with a synthetic lake: full and incremental pipeline runs plus unit tests.
+
+Test bez sieci i bez kluczy: syntetyczne jezioro, cały potok (rekonstrukcja i przebieg przyrostowy),
 testy jednostkowe modułów. To samo uruchamia CI przy każdej zmianie kodu.
 
     python -m watercheck selftest

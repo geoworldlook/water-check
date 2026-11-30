@@ -1,4 +1,6 @@
-"""Wodowskazy Hub'Eau (Francja): API hydrométrie, wielkość HIXnJ (najwyższy stan w dobie, mm) przeliczona na cm."""
+"""Hub'Eau gauges (France): daily maximum water level, converted from mm to cm.
+
+Wodowskazy Hub'Eau (Francja): API hydrométrie, wielkość HIXnJ (najwyższy stan w dobie, mm) przeliczona na cm."""
 
 from __future__ import annotations
 

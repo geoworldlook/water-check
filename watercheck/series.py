@@ -1,4 +1,6 @@
-"""Metoda v2: szereg powierzchni wygładzony w czasie i krzywa powierzchnia -> poziom (protokół W2).
+"""Method v2 (protocol W2): causal time smoothing of water area and a monotonic area -> level curve, refitted yearly.
+
+Metoda v2: szereg powierzchni wygładzony w czasie i krzywa powierzchnia -> poziom (protokół W2).
 
 v1 liczyło każdą scenę osobno i każdemu torowi orbity dopasowywało prostą. Dwie słabości:
   - pojedyncza scena jest zaszumiona (wiatr, plamka radarowa), a literatura pokazuje, że uśrednianie w oknie

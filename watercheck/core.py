@@ -1,4 +1,6 @@
-"""Metoda Water Check: strefa akwenu, powierzchnia wody w scenie, powierzchnia -> poziom, miary zgodności.
+"""Method v1: water-body zone, water area per radar scene (Otsu), area -> level per orbit track, scores and verdicts.
+
+Metoda Water Check: strefa akwenu, powierzchnia wody w scenie, powierzchnia -> poziom, miary zgodności.
 
 Woda w paśmie VH jest ciemna (gładka tafla odbija sygnał radaru w bok), ląd jest jasny.
 1. Strefa akwenu: piksele, które w latach kalibracji bywały ciemne, plus pas brzegu. Wyznaczana raz.

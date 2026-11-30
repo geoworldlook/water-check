@@ -191,8 +191,10 @@ function detail(){
     insufficient:'There are too few usable scenes or gauge readings for a verdict.'}[w.verdict];
   let h = '<h2>' + esc(w.name) + ' <span class="muted">(' + w.country + ')</span> <span class="pill ' + cls(w.verdict) + '">' + w.verdict + '</span></h2>' +
     '<div class="muted small">' + esc(w.kind) + ' · expected signal: ' + w.expected + ' · gauge: ' + esc(w.gauge.name) + ' (' + w.gauge.source.toUpperCase() + ')</div>' +
-    '<div class="two" style="margin:10px 0 2px"><div><span class="big">' + f1(la.level_cm) + '</span> <span class="unit">cm gauge level<br>' + (la.level_date || '–') + '</span></div>' +
+    '<div class="two" style="margin:10px 0 2px"><div><span class="big">' + f1(la.level_cm) + '</span> <span class="unit">cm on the gauge scale<br>' + (la.level_date || '–') + '</span></div>' +
     '<div><span class="big">' + f1(la.area_km2) + '</span> <span class="unit">km² radar water area<br>' + (la.area_date || '–') + '</span></div></div>' +
+    '<p class="muted small" style="margin:4px 0 0">Each gauge has its own zero (some national networks use height above sea level), ' +
+    'so compare how the level changes, not the numbers between lakes.</p>' +
     '<h3>How far to trust it here</h3><p style="margin:0 0 6px">' + words + '</p>' +
     '<div style="overflow-x:auto"><table><thead><tr><th>Period</th><th></th><th>Scenes</th><th>Rank corr.</th><th>Level error, cm</th><th>Level range, cm</th><th>Error / range</th><th>Area variation</th></tr></thead><tbody>' +
     row('Calibration 2022–2023', w.metrics.calibration) + row('<b>Test 2024–2025</b>', t, w.verdict) + row('Live, from 2026' + (w.metrics.live.n ? '' : ' <span class="muted">(no gauge readings yet on the scene dates)</span>'), w.metrics.live) +

@@ -1,4 +1,6 @@
-"""Wodowskazy IMGW-PIB (Polska): archiwum dobowe (pliki zip dla roku hydrologicznego) i bieżący stan z API.
+"""IMGW-PIB gauges (Poland): daily archive by hydrological year plus the current reading from the API.
+
+Wodowskazy IMGW-PIB (Polska): archiwum dobowe (pliki zip dla roku hydrologicznego) i bieżący stan z API.
 
 Rok hydrologiczny zaczyna się 1 listopada: listopad i grudzień roku hydrologicznego R należą do roku kalendarzowego R-1.
 Archiwum bieżącego roku pojawia się z opóźnieniem; do tego czasu dopisujemy codzienny stan z API.
@@ -11,6 +13,7 @@ import csv
 import datetime as dt
 import io
 import re
+import sys
 import zipfile
 from typing import Dict, List
 
@@ -79,8 +82,8 @@ def current(station_id: str) -> pd.Series:
             if str(x.get("id_stacji")) == str(station_id) and x.get("stan_wody") and x.get("stan_wody_data_pomiaru"):
                 day = pd.Timestamp(x["stan_wody_data_pomiaru"]).normalize()
                 return pd.Series([float(x["stan_wody"])], index=[day])
-    except Exception:
-        pass
+    except (requests.RequestException, ValueError) as e:   # brak bieżącego stanu nie zatrzymuje przebiegu
+        print(f"IMGW: bieżący stan stacji {station_id} niedostępny ({e})", file=sys.stderr)
     return pd.Series(dtype=float)
 
 

@@ -1,4 +1,6 @@
-"""Publikacja wyniku do docs/showcase/: panel (jeden plik HTML z danymi w środku), dane JSON, punkty mapy, stan.
+"""Writes the panel (single HTML file with embedded data), JSON data, map points and run status to docs/showcase/.
+
+Publikacja wyniku do docs/showcase/: panel (jeden plik HTML z danymi w środku), dane JSON, punkty mapy, stan.
 
 Panel działa bez serwera. Leaflet 1.9.4: skrypt z unpkg, arkusz stylów wbudowany (watercheck/assets/).
 """
@@ -46,7 +48,7 @@ def map_points(result: Dict) -> Dict:
                       "properties": {"project": "water-check", "id": w["id"], "title": f"Water Check · {w['name']}",
                                      "description": reading + WORDS[w["verdict"]].capitalize() + "." + extra,
                                      "status": w["verdict"], "updated": result["run_date"],
-                                     "reading": la.get("level_cm"), "reading_unit": "cm gauge level",
+                                     "reading": la.get("level_cm"), "reading_unit": "cm, gauge scale",
                                      "reading_date": la.get("level_date"), "area_km2": la.get("area_km2"),
                                      "area_date": la.get("area_date"), "url": PANEL_URL}})
     return {"type": "FeatureCollection", "features": feats}

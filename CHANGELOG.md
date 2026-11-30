@@ -2,6 +2,12 @@
 
 Versions follow semantic versioning (major.minor.patch).
 
+## 1.1.3 - 2026-11-30
+
+- Panel and map points: the gauge level is labelled "cm on the gauge scale", with a note that each gauge has its own
+  zero (some networks use height above sea level, e.g. Lokka 24,435 cm), so levels are compared as changes, not
+  between lakes. Version badge in the README brought up to date.
+
 ## 1.1.2 - 2026-11-30
 
 - **Panel charts readable:** the area axis used the full min–max, so one bad scene (e.g. 2026-05-30 at Ringsjön,

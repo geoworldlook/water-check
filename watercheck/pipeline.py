@@ -1,4 +1,6 @@
-"""Potok Water Check: poziomy z wodowskazów -> sceny radarowe -> strefa akwenu -> powierzchnia wody -> miary -> publikacja.
+"""Water Check pipeline: gauge levels -> radar scenes -> water area -> scores -> published files.
+
+Potok Water Check: poziomy z wodowskazów -> sceny radarowe -> strefa akwenu -> powierzchnia wody -> miary -> publikacja.
 
 Stan potoku to małe pliki w data/ (jeden zestaw na akwen), więc przebieg w GitHub Actions nie potrzebuje dysku
 poza repozytorium:
