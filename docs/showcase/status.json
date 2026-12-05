@@ -1,7 +1,7 @@
 {
  "project": "water-check",
- "updated": "2026-12-04T22:38Z",
- "run_date": "2026-12-04",
+ "updated": "2026-12-05T16:27Z",
+ "run_date": "2026-12-05",
  "rules": {
   "rho": 0.7,
   "rmse_share": 0.25,
