@@ -1,6 +1,6 @@
 {
  "project": "water-check",
- "updated": "2026-12-17T14:28Z",
+ "updated": "2026-12-17T19:49Z",
  "run_date": "2026-12-17",
  "rules": {
   "rho": 0.7,
@@ -38,5 +38,7 @@
    "insufficient": 0
   }
  },
- "errors": {}
+ "errors": {
+  "FR-BOUR": "HTTPError: 502 Server Error: Proxy Error for url: https://hubeau.eaufrance.fr/api/v2/hydrometrie/obs_elab?code_entite=V133001001&grandeur_hydro_elab=HIXnJ&date_debut_obs_elab=2026-11-16&date_fin_obs_elab=2026-12-17&size=1000&fields=date_obs_elab%2Cresultat_obs_elab"
+ }
 }
