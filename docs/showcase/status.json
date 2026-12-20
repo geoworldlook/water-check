@@ -1,6 +1,6 @@
 {
  "project": "water-check",
- "updated": "2026-12-20T13:30Z",
+ "updated": "2026-12-20T19:25Z",
  "run_date": "2026-12-20",
  "rules": {
   "rho": 0.7,
@@ -38,5 +38,8 @@
    "insufficient": 0
   }
  },
- "errors": {}
+ "errors": {
+  "PL-SIEM": "TypeError: '>=' not supported between instances of 'numpy.ndarray' and 'Timestamp'",
+  "PL-GOPL": "TypeError: '>=' not supported between instances of 'numpy.ndarray' and 'Timestamp'"
+ }
 }
