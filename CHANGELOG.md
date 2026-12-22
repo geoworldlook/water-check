@@ -2,6 +2,18 @@
 
 Versions follow semantic versioning (major.minor.patch).
 
+## 1.1.4 - 2026-12-22
+
+- **Wrong sentence about 2026 corrected.** README and panel said that in 2026 the level moved less than the error of
+  the method. The published numbers say the opposite: the error of method v2 is smaller than the level range on every
+  water body (e.g. Lokka 18 cm of 58 cm). It is only too large for the rule: more than 25% of the range. The panel now computes
+  this share from the data. Verdicts and calculations unchanged.
+- **Control lakes described as a weak check.** The confirmed reservoirs would also pass the 5% limit (area variation
+  1.6% and 2.2%), so a stable control lake does not prove that the method sees every real change.
+- Map points: the unit of the reading is "cm above the gauge zero" instead of "cm, gauge scale", and the description
+  says that each gauge has its own zero.
+- README: the quality filter for gauge levels also removed 7 days of (probably real) high water at a control lake.
+
 ## 1.1.3 - 2026-11-30
 
 - Panel and map points: the gauge level is labelled "cm on the gauge scale", with a note that each gauge has its own

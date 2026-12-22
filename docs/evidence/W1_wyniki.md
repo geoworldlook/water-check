@@ -49,7 +49,8 @@ Lata testowe 2024–2025, 10 akwenów, 5691 scen od 2022 roku.
 - **Siemianówka: kierunek zmian tak, wartość poziomu nie.** Powierzchnia idzie za poziomem (ρ 0,96), ale prosta
   dopasowana na latach 2022–2023, gdy poziom zmieniał się mało, nie obowiązuje przy dużych zmianach z lat 2024–2025.
 - **Vombsjön nie potwierdził klasy „high”.** Zakres poziomu to 2 m, ale brzegi są za strome na siatkę 20 m.
-- **Jeziora kontrolne są stabilne.** Metoda nie wytwarza zmian tam, gdzie ich nie ma.
+- **Jeziora kontrolne są stabilne.** Metoda nie wytwarza dużych fałszywych zmian. To słaby test (dopisek 2026-12-22):
+  próg 5% spełniłyby też akweny potwierdzone (Lokka 1,6%, Porttipahta 2,2%), a poziom Bourget i Gopła w tych latach się zmieniał.
 - **Rok 2026 w Laponii jest słabszy** (ρ 0,47 i 0,51). Jeden sezon to za mało, żeby wskazać przyczynę.
 
 ## 6. Odstępstwa od protokołu
