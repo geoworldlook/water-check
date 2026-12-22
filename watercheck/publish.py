@@ -41,14 +41,14 @@ def map_points(result: Dict) -> Dict:
         la = w.get("latest") or {}
         reading = ""
         if la.get("level_cm") is not None:
-            reading = f"Gauge level on {la['level_date']}: {la['level_cm']} cm. "
+            reading = f"Gauge level on {la['level_date']}: {la['level_cm']} cm (each gauge has its own zero). "
         if la.get("area_km2") is not None:
             reading += f"Radar water area on {la['area_date']}: {la['area_km2']} km². "
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [w["lon"], w["lat"]]},
                       "properties": {"project": "water-check", "id": w["id"], "title": f"Water Check · {w['name']}",
                                      "description": reading + WORDS[w["verdict"]].capitalize() + "." + extra,
                                      "status": w["verdict"], "updated": result["run_date"],
-                                     "reading": la.get("level_cm"), "reading_unit": "cm, gauge scale",
+                                     "reading": la.get("level_cm"), "reading_unit": "cm above the gauge zero",
                                      "reading_date": la.get("level_date"), "area_km2": la.get("area_km2"),
                                      "area_date": la.get("area_date"), "url": PANEL_URL}})
     return {"type": "FeatureCollection", "features": feats}

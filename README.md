@@ -3,7 +3,7 @@
 [![selftest](https://github.com/geoworldlook/water-check/actions/workflows/selftest.yml/badge.svg)](https://github.com/geoworldlook/water-check/actions/workflows/selftest.yml)
 [![monitor](https://github.com/geoworldlook/water-check/actions/workflows/monitor.yml/badge.svg)](https://github.com/geoworldlook/water-check/actions/workflows/monitor.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![Version](https://img.shields.io/badge/version-1.1.3-green)
+![Version](https://img.shields.io/badge/version-1.1.4-green)
 
 Water Check compares the water area seen by the Copernicus Sentinel-1 radar satellites with the water level measured
 by gauges on the ground, for 9 lakes and reservoirs in Poland, Finland, Sweden and France. Radar works through
@@ -17,12 +17,13 @@ it is not.
 water area follows the gauge level on 2 of 6 water bodies where a signal was expected: the two large shallow
 reservoirs in Lapland, Lokka and Porttipahta (rank correlation 0.92 and 0.97, level error 20 and 15 cm of a range of
 about 1 m). One reservoir is confirmed only partly (Siemianówka) and three are not confirmed. On all 3 control lakes,
-where the area should not change, the radar correctly shows an almost constant area.
+where the area should not change, the radar shows an almost constant area. This is a weak check: the area of the two
+confirmed reservoirs also varies by only 1.6% and 2.2%, below the 5% limit for control lakes.
 
 **Second method (v2, protocol W2):** a 15-day median of the area, one curve for all tracks and a yearly refit make
 the level error smaller on 5 of 6 water bodies (Porttipahta: 15 → 7 cm, Siemianówka: 104 → 66 cm). But the
-confirmation year 2026 is negative: no water body passes both rules. In 2026 the level moved less than the error of
-the method. Both results are reported as measured.
+confirmation year 2026 is negative: no water body passes both rules. In 2026 the level error was 29–87% of the level
+range (rule: at most 25%). Both results are reported as measured.
 
 ## Product card
 
@@ -51,7 +52,9 @@ estimated from the radar area with a line fitted on 2022–2023. Level range: 5t
 | Retenue de la Haute-Vilaine | FR | medium | 94 | 0.49 | 133 cm | 418 cm | 32% | not confirmed |
 
 Control lakes (the area should stay constant): Jezioro Gopło (area variation 3.1%), Hjälmaren (0.3%),
-Lac du Bourget (0.4%). All three are stable (rule: at most 5%).
+Lac du Bourget (0.4%). All three are stable (rule: at most 5%). For comparison, the confirmed reservoirs: Lokka 1.6%,
+Porttipahta 2.2%. The control lakes show that wind and noise do not create large false changes; they do not show that
+every real change is seen (the level of Lac du Bourget and Gopło did move in these years).
 
 ### Method v2 (protocol W2)
 
@@ -91,6 +94,9 @@ All numbers and charts for every water body are in the
   is not enough to say why.
 - **Jezioro Łebsko was removed after the run.** Its rectangle also covered the Baltic Sea (water zone 134 km² for a
   71 km² lake). The removal is based on the zone area, not on its result (it had the verdict "stable").
+- **The quality filter for gauge levels also removes real extremes.** It drops values far from the median, such as
+  zeros entered instead of a gap. It also dropped 7 days of what looks like real high water at Lac du Bourget (13–19 December 2023, up to
+  307 cm). This is a control lake outside its season, so no verdict changes.
 - **Polish gauges have no 2026 archive yet,** so there is no live result for Poland.
 - **Lago d'Idro (Italy) was removed from the registry** on 2026-11-16: its open gauge data end on 2025-01-01. Its
   test result (not confirmed) stays in the [W1 results](docs/evidence/W1_wyniki.md).
