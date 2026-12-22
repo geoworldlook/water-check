@@ -2,6 +2,12 @@
 
 Versions follow semantic versioning (major.minor.patch).
 
+## 1.1.5 - 2026-12-22
+
+- **Panel on a phone.** The page was about 1130 px wide on a 390 px screen, because the table of the selected water body
+  pushed the layout apart. It now fits the screen; on a phone only the table scrolls sideways. On a computer the whole
+  table is visible without scrolling. Layout only; data, calculations and texts unchanged.
+
 ## 1.1.4 - 2026-12-22
 
 - **Wrong sentence about 2026 corrected.** README and panel said that in 2026 the level moved less than the error of
