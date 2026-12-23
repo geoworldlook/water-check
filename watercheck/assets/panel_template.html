@@ -23,7 +23,7 @@ main{max-width:1240px;margin:0 auto;padding:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .kpi .v{font-size:26px;font-weight:700}.kpi .l{color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}  /* minmax(0,…): szeroka tabela nie rozpycha strony na telefonie */
 #map{height:520px;border-radius:10px;border:1px solid var(--line)}
 h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:14px 0 6px}
 .big{font-size:30px;font-weight:700}.unit{font-size:14px;color:var(--muted);font-weight:400}
@@ -34,6 +34,8 @@ th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 th{color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--panel)}
 tbody tr{cursor:pointer}tbody tr:hover{background:var(--brand-l)}tbody tr.sel{background:var(--brand-l)}
 .scroll{overflow:auto;max-height:520px}
+#detail th,#detail td:first-child{white-space:normal}  /* tabela mieści się w karcie */
+@media(max-width:600px){#detail th,#detail td{padding-left:4px;padding-right:4px}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 svg[role="img"]{display:block;width:100%;height:auto}  /* tylko wykresy; nie warstwa znaczników Leaflet */
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:4px 0}
